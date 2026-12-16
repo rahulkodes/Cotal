@@ -72,6 +72,7 @@ cannot show it, with the reason).
 24. pi refuses a native read pinned to another runtime. A fresh saved session offers no write, a rename request does not bind an action key, and the journals stay unchanged.
 25. Structured Claude Code receives a native image and uses its Cotal tools. Owner text stays private, and terminal and steer requests are refused.
 29. Replaying a `steer` with the same key returns the same id and current state with no second delivery.
+30. After an image turn, a text turn's reply does not claim an image, and the provider's request shows a text-only last message over a history that still holds the image. Scripted provider only; a seat that does not send its history back reports no evidence.
 
 OpenCode uses the same native cell numbers:
 
