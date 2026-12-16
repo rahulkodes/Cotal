@@ -12,7 +12,8 @@
  * credentials; `real` uses the operator's own credentials and routes (harnesses.ts).
  *
  * Writes `results.json` and `results.md` to `COTAL_LIVE_OUT` (default `./live-conformance-results`).
- * `COTAL_LIVE_HARNESSES=codex,pi` picks harnesses; `COTAL_LIVE_CELLS=1,3,15` picks cells.
+ * `COTAL_LIVE_HARNESSES=codex,pi` picks harnesses; `COTAL_LIVE_CELLS=1,3,15` picks cells. The same
+ * lists can be given as the first and second arguments, which win over the variables.
  *
  * Run: pnpm smoke:live-conformance:live, or packages/workspace/smoke/live-conformance/run.sh from a
  * plain checkout. It is listed only where a machine has the harnesses and a provider, never in CI.
@@ -42,8 +43,11 @@ const OUT = resolve(process.env.COTAL_LIVE_OUT ?? "live-conformance-results");
 const TURN_MS = Number(process.env.COTAL_LIVE_TURN_MS ?? (route() === "real" ? 180_000 : 60_000));
 /** How long a seat may take to join past the Manager's own wait. */
 const JOIN_MS = Number(process.env.COTAL_LIVE_JOIN_MS ?? 300_000);
-const wanted = (process.env.COTAL_LIVE_HARNESSES ?? Object.keys(HARNESSES).filter((name) => name !== "claude-structured").join(",")).split(",").map((s) => s.trim()).filter(Boolean);
-const onlyCells = process.env.COTAL_LIVE_CELLS ? new Set(process.env.COTAL_LIVE_CELLS.split(",").map(Number)) : undefined;
+// The first argument picks harnesses and the second picks cells, ahead of the variables.
+const [argHarnesses, argCells] = process.argv.slice(2);
+const wanted = (argHarnesses ?? process.env.COTAL_LIVE_HARNESSES ?? Object.keys(HARNESSES).filter((name) => name !== "claude-structured").join(",")).split(",").map((s) => s.trim()).filter(Boolean);
+const cellList = argCells ?? process.env.COTAL_LIVE_CELLS;
+const onlyCells = cellList ? new Set(cellList.split(",").map(Number)) : undefined;
 
 const scratch = mkdtempSync(join(tmpdir(), "cotal-live-"));
 const HOME = route() === "real" ? process.env.HOME! : join(scratch, "home");

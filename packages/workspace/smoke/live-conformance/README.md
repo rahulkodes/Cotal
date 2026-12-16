@@ -28,6 +28,8 @@ writes `provider-requests.jsonl`, one line per request the provider received.
 | `COTAL_LIVE_STATIC_AUTH=1` | Use a sandbox-local static-auth mesh and check native owner admission against a restricted observer. |
 | `COTAL_LIVE_KEEP=1` | Keep the sandbox (`$TMPDIR/cotal-live-*`) for its logs. |
 
+The harness and cell lists can also be given as arguments, which win over the two variables: `pnpm smoke:live-conformance:live claude 1,16`.
+
 Each run is a sandbox: HOME, `XDG_CONFIG_HOME`, `COTAL_HOME` and `TMPDIR` all sit under one scratch
 directory. On the mock route each harness's provider configuration is written there, as its operator
 would write it in their own home (for example `~/.jcode/config.toml` or `~/.pi/agent/models.json`).
@@ -57,7 +59,7 @@ cannot show it, with the reason).
 13. `sent` reads back the turn and the command from a second connection (revision 8).
 14. `steer` joins the running turn, and stale and idle steers are refused (revision 9). When a seat answers `unavailable` with a pending `steer-state` detail, the cell watches `sent` and `sent-item` without sending a second steer and reports `no-evidence` with `NOT REACHED` if it does not settle in time.
 15. `options` lists the settings, and `set-option` changes one with an observed effect (revision 10).
-16. pi's native catalog matches on two owner connections. Structured Claude Code lists MCP status, applied settings, selected effective preferences, configured and launch permission effects, and hook events. The owner sees no raw configuration, matchers or handlers. A second owner connection confirms the MCP server; stale runtimes, native rate limits, and MCP writes are refused. Context stays on `usage`. After two turns, the owner reads two private conversation points and the matching session history. The reads start no model turn. Interactive Claude Code does not serve native controls (revision 11).
+16. pi's native catalog matches on two owner connections. Structured Claude Code lists MCP status, applied settings, selected effective preferences, configured and launch permission effects, and hook events. The owner sees no raw configuration, matchers or handlers. A second owner connection confirms the MCP server; stale runtimes, native rate limits, and MCP writes are refused. Context stays on `usage`. After two turns, the owner reads two private conversation points and the matching session history. The reads start no model turn. Interactive Claude Code lists settings, rules and hooks only, through its command mod, with the same private values hidden; MCP, extensions, sessions, tasks and writes are refused, and a second owner connection sees the same catalog.
 17. A restricted static observer cannot read pi's native controls. The catalog contains no private rows.
 18. Stock pi refuses native MCP reads.
 19. pi lists the loaded skill fixture without a package or reload offer. Structured Claude Code reloads active plugins with no model request, refuses `--force`, and keeps its Cotal tool connection. The old inventory is withdrawn until the next turn reports the changed skill. A guarded reload that would add an MCP server leaves the existing inventory in place.
