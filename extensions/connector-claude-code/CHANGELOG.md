@@ -1,5 +1,15 @@
 # @cotal-ai/connector-claude-code
 
+## 0.207.0
+
+### Patch Changes
+
+- 34053f8: Upgrade running interactive Claude Code seats to a new connector version in place without restarting Claude Code or dropping the MCP connection.
+  
+  Splits the interactive Claude Code seat process into a resident supervisor (`dist/mcp.cjs`) and a swappable worker (`dist/mcp-worker.cjs`) loaded from a verified private copy of the installed seeded version, preserves the authenticated `0600` control socket and `COTAL_CONTROL_KEY` across swaps, enforces strict permission-owner binding, retired hook-reply discard, and negotiated `claude/channel` capability equality, and triggers live connector upgrades for adopted Claude Code seats from the Manager.
+- bcab779: A Claude plugin refresh that cannot run during an update is shown as deferred, with its reason, instead of refreshed. The update still succeeds.
+- 2e29a61: An agent app installed in a folder that only your account's PATH reaches runs from the Manager with your account's PATH added after the service's, so the programs it starts by name are found. This covers its agents, model list, command list, seat modes, saved sessions, and the Claude Code setup the Manager runs for it, which can install a plugin. The options a connector receives for a launch and for those reads also carry `resolvedPath`, the PATH its binaries were found on; a connector that ignores it behaves as before.
+
 ## 0.206.0
 
 ### Minor Changes

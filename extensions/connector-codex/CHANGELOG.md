@@ -1,5 +1,21 @@
 # @cotal-ai/connector-codex
 
+## 0.207.0
+
+### Minor Changes
+
+- 286727a: A Codex conversation you connected yourself now shows its native controls to its owner: its sessions and their history, the account, rate limits and settings. The owner can also archive and unarchive the folder's other sessions.
+
+### Patch Changes
+
+- 88de492: A managed Codex agent with no saved Codex login now refuses to start, even when `OPENAI_API_KEY` is set, instead of starting and failing every turn with a 401. Codex's app-server does not read that variable, so the connector's launch check no longer accepts it. Its message now says to run `codex login`, or to save an API key with `printenv OPENAI_API_KEY | codex login --with-api-key`.
+- 8f40ec2: A Codex agent started on this version or later moves to the newer connector when an updated Manager takes it over, without restarting Codex or losing its turn. An agent started on an earlier version keeps the connector it started with.
+- 2e29a61: An agent app installed in a folder that only your account's PATH reaches runs from the Manager with your account's PATH added after the service's, so the programs it starts by name are found. This covers its agents, model list, command list, seat modes, saved sessions, and the Claude Code setup the Manager runs for it, which can install a plugin. The options a connector receives for a launch and for those reads also carry `resolvedPath`, the PATH its binaries were found on; a connector that ignores it behaves as before.
+- d3239b7: A Codex agent preserved before its session pointer was recorded resumes its existing conversation when one rollout in the agent's own Codex folder matches the agent's working folder and was written after the agent's recorded start. An OpenCode agent preserved before its session pointer was recorded copies its database files into a new per-lifecycle store after source exit is proved and resumes when one session matches in its event log or copied store. With none, more than one, or a check failure, Codex and OpenCode agents are not resumed and the refusal names the cause. A Claude Code agent preserved before its session pointer was recorded resumes its existing conversation when one session matches in Cotal's own events log for that seat, and resumes in a new conversation while logging the cause when none matches. `@cotal-ai/core` exports `namedSeatHomeDir`, the folder a named agent's private home is kept under.
+- 3c54541: The personal conversation host now lives in connector-core, so other connectors can use it for chats a person opens themselves.
+  
+  Codex keeps the same host and behaviour; it supplies its own rollout publisher to the shared host.
+
 ## 0.206.0
 
 ### Minor Changes
